@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 0 228 228" width="228" height="228">
+  <defs><clipPath id="bsurprisedb"><path d="M120 30C180 30 224 94 224 172C224 234 180 266 120 266C60 266 16 234 16 172C16 94 60 30 120 30Z"/></clipPath></defs>
+  <ellipse cx="80" cy="266" rx="35" ry="13" fill="#FFB627"/>
+  <ellipse cx="160" cy="266" rx="35" ry="13" fill="#FFB627"/>
+  <ellipse cx="14" cy="150" rx="17" ry="42" fill="#1E2540" transform="rotate(60 14 150)"/><ellipse cx="226" cy="150" rx="17" ry="42" fill="#1E2540" transform="rotate(-60 226 150)"/>
+  <path d="M120 30C180 30 224 94 224 172C224 234 180 266 120 266C60 266 16 234 16 172C16 94 60 30 120 30Z" fill="#2B3456"/>
+  <g clip-path="url(#bsurprisedb)">
+    <ellipse cx="246" cy="180" rx="60" ry="140" fill="#1E2540"/>
+    <ellipse cx="120" cy="212" rx="80" ry="66" fill="#FFF6E6"/>
+  </g>
+  <path d="M110 36C96 16 110 2 132 8C118 12 116 24 122 36Z" fill="#2B3456"/>
+  <clipPath id="bsurprisedL"><ellipse cx="86" cy="94" rx="34.720000000000006" ry="38.080000000000005"/></clipPath>
+  <ellipse cx="86" cy="94" rx="34.720000000000006" ry="38.080000000000005" fill="#fff"/>
+  <g clip-path="url(#bsurprisedL)">
+    <circle cx="86" cy="94" r="10.4" fill="#1A1F2E"/>
+    <circle cx="89.95808" cy="90.04192" r="3.3" fill="#fff"/>
+    <circle cx="82.3544" cy="98.1664" r="1.4" fill="#fff"/>
+    
+  </g>
+  <clipPath id="bsurprisedR"><ellipse cx="155" cy="92" rx="39.2" ry="42.56"/></clipPath>
+  <ellipse cx="155" cy="92" rx="39.2" ry="42.56" fill="#fff"/>
+  <g clip-path="url(#bsurprisedR)">
+    <circle cx="155" cy="92" r="11.8" fill="#1A1F2E"/>
+    <circle cx="159.4688" cy="87.5312" r="3.8" fill="#fff"/>
+    <circle cx="150.88400000000001" cy="96.704" r="1.5" fill="#fff"/>
+    
+  </g>
+  
+  <g transform="rotate(8 82 156)">
+    <rect x="68" y="156" width="30" height="72" rx="9" fill="#E2453C"/>
+    <rect x="68" y="206" width="30" height="5" fill="#FFF6E6"/>
+    <rect x="68" y="216" width="30" height="5" fill="#FFF6E6"/>
+  </g>
+  <path d="M30 150Q120 188 210 150" fill="none" stroke="#B8322B" stroke-width="30" stroke-linecap="round" transform="translate(0 4)"/>
+  <path d="M30 150Q120 188 210 150" fill="none" stroke="#E2453C" stroke-width="30" stroke-linecap="round"/>
+  <ellipse cx="123" cy="142" rx="13" ry="15" fill="#F08A24"/><ellipse cx="123" cy="143" rx="7" ry="9" fill="#1E2540"/>
+  <path d="M102 120Q123 108 144 120Q139 131 123 132Q107 131 102 120Z" fill="#FFC43D"/>
+  <path d="M206 58Q216 74 206 82Q196 74 206 58Z" fill="#0979C5" opacity=".5"/>
+</svg>

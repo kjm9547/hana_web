@@ -1,0 +1,11 @@
+# 앱·서버는 각자 저장소 (hana_front, hana_server)
+/app/
+/server/
+
+node_modules/
+.next/
+out/
+!marketing/store/out/
+next-env.d.ts
+tsconfig.tsbuildinfo
+.env*

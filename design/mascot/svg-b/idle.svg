@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="240" height="280">
+  <defs><clipPath id="bidleb"><path d="M120 30C180 30 224 94 224 172C224 234 180 266 120 266C60 266 16 234 16 172C16 94 60 30 120 30Z"/></clipPath></defs>
+  <ellipse cx="80" cy="266" rx="35" ry="13" fill="#FFB627"/>
+  <ellipse cx="160" cy="266" rx="35" ry="13" fill="#FFB627"/>
+  <ellipse cx="22" cy="182" rx="17" ry="42" fill="#1E2540" transform="rotate(22 22 182)"/><ellipse cx="218" cy="182" rx="17" ry="42" fill="#1E2540" transform="rotate(-22 218 182)"/>
+  <path d="M120 30C180 30 224 94 224 172C224 234 180 266 120 266C60 266 16 234 16 172C16 94 60 30 120 30Z" fill="#2B3456"/>
+  <g clip-path="url(#bidleb)">
+    <ellipse cx="246" cy="180" rx="60" ry="140" fill="#1E2540"/>
+    <ellipse cx="120" cy="212" rx="80" ry="66" fill="#FFF6E6"/>
+  </g>
+  <path d="M110 36C96 16 110 2 132 8C118 12 116 24 122 36Z" fill="#2B3456"/>
+  <clipPath id="bidleL"><ellipse cx="86" cy="94" rx="31" ry="34"/></clipPath>
+  <ellipse cx="86" cy="94" rx="31" ry="34" fill="#fff"/>
+  <g clip-path="url(#bidleL)">
+    <circle cx="79" cy="99" r="17.4" fill="#1A1F2E"/>
+    <circle cx="85.5968" cy="92.4032" r="5.6" fill="#fff"/>
+    <circle cx="72.924" cy="105.944" r="2.3" fill="#fff"/>
+    
+  </g>
+  <clipPath id="bidleR"><ellipse cx="155" cy="92" rx="35" ry="38"/></clipPath>
+  <ellipse cx="155" cy="92" rx="35" ry="38" fill="#fff"/>
+  <g clip-path="url(#bidleR)">
+    <circle cx="162" cy="94" r="19.6" fill="#1A1F2E"/>
+    <circle cx="169.448" cy="86.55199999999999" r="6.3" fill="#fff"/>
+    <circle cx="155.14" cy="101.84" r="2.5" fill="#fff"/>
+    
+  </g>
+  
+  <g transform="rotate(8 82 156)">
+    <rect x="68" y="156" width="30" height="72" rx="9" fill="#E2453C"/>
+    <rect x="68" y="206" width="30" height="5" fill="#FFF6E6"/>
+    <rect x="68" y="216" width="30" height="5" fill="#FFF6E6"/>
+  </g>
+  <path d="M30 150Q120 188 210 150" fill="none" stroke="#B8322B" stroke-width="30" stroke-linecap="round" transform="translate(0 4)"/>
+  <path d="M30 150Q120 188 210 150" fill="none" stroke="#E2453C" stroke-width="30" stroke-linecap="round"/>
+  <path d="M106 133Q123 146 140 133Q136 140 123 141Q110 140 106 133Z" fill="#F08A24"/><path d="M124 136h12v8a6 6 0 0 1-12 0Z" fill="#E2453C"/><path d="M96 122Q122 106 150 122Q144 138 123 139Q102 138 96 122Z" fill="#FFC43D"/>
+  
+</svg>

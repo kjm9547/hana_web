@@ -1,0 +1,18 @@
+# Hana
+
+## 디자인
+
+- 디자인 시스템: https://claude.ai/artifact/KnWiJBzG4iTrXPukzzkcbf — 원본은 `app/src/global.css`. 토큰은 코드를 먼저 고치고 디자인 시스템에 반영한다.
+- 화면 설계서: https://claude.ai/artifact/H8cGHRGihstA4coA1jEQ22 — 화면 하나 = 아트보드 하나(390×844) + 아래 설계 메모.
+  - 메모 색 = 상태: 초록 구현됨 · 파랑 확정(구현 대기) · 주황 검토 중
+  - 화면 ID: AUTH · HOME · CHAT · MATCH · BOARD · PROF · VOCAB + 번호
+  - 캔버스의 `project/hana-tokens.css`는 디자인 시스템 tokens.json을 옮긴 것 — 토큰이 바뀌면 같이 고친다.
+
+## MR 마무리 시 설계서 동기화
+
+화면(UI)을 바꾼 MR을 마무리할 때:
+1. `git diff`로 바뀐/새 화면을 찾는다.
+2. 설계서를 최신본으로 읽고(사용자가 웹에서 고쳤을 수 있음) 해당 아트보드와 메모만 고친다. 새 화면은 아트보드 + 메모 추가.
+3. 메모 상태를 `구현됨`(초록)으로, 코드 위치를 적는다.
+4. 토큰·컴포넌트가 바뀌었으면 디자인 시스템도 같은 방식으로 반영한다.
+5. MR 설명에 설계서 링크를 붙인다.
