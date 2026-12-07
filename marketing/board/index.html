@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hana 마케팅 보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard-jp@1.3.9/dist/web/variable/pretendardvariable-jp-dynamic-subset.min.css">
+<style>
+/* VOICE everyday, 조용하고 깔끔한 확인용 보드
+   IDEA 앱 설정 화면처럼 보이는 "확인할 글" 목록
+   PICTURE 게시글 미리보기 카드, 그 안에 펭귄 우체부와 밥그릇 그림
+   COLOUR 흰 바탕, 잉크 #191F28, 스카이 딥 #0979C5, 펭귄 남색·목도리 빨강
+   TYPE Pretendard JP 하나로 한·일 모두
+   LAYOUT 넓으면 왼쪽 미리보기·오른쪽 확인 패널, 좁으면 위아래 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101318);--ink:light-dark(#191f28,#eef1f5);--sub:light-dark(#6b7684,#9aa4b1);--line:light-dark(#e5e8eb,#262b33);--soft:light-dark(#f2f4f6,#191d24);--pri:light-dark(#0979c5,#4aa8ec);--pris:light-dark(#e8f3fc,#11283a);--ok:light-dark(#0a8f5c,#3ccf8e);--sky:light-dark(#e8f3fc,#14273a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard JP Variable","Pretendard JP","Hiragino Sans","Apple SD Gothic Neo",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px) 64px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--sub);margin:0 0 32px}
+h2{font-size:20px;letter-spacing:-.01em;margin:0 0 14px}
+section{margin-top:48px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.post{border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--bg)}
+.who{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--sky);display:grid;place-items:center;overflow:hidden;flex:none}
+.av svg{width:34px;height:40px;margin-top:6px}
+.who b{display:block;font-size:15px}
+.who span{color:var(--sub);font-size:14px}
+.chan{margin-left:auto;font-size:13px;color:var(--sub);background:var(--soft);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.text{white-space:pre-line;font-size:17px;line-height:1.7;margin:0 0 14px}
+.tag{color:var(--pri)}
+.art{border-radius:16px;overflow:hidden;background:var(--sky);aspect-ratio:16/10}
+.art svg{display:block;width:100%;height:100%}
+.meta{display:flex;justify-content:space-between;color:var(--sub);font-size:13px;margin-top:10px}
+.panel{display:grid;gap:12px}
+.box{background:var(--soft);border-radius:16px;padding:18px 20px}
+.box h3{font-size:14px;color:var(--sub);font-weight:600;margin:0 0 8px}
+.box p{margin:0}
+.ko{white-space:pre-line}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--pri);background:var(--pris);padding:6px 12px;border-radius:99px}
+.status i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.checks li{display:flex;gap:8px;align-items:baseline}
+.checks li::before{content:"\2713";flex:none;width:18px;height:18px;border-radius:50%;background:var(--ok);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;transform:translateY(2px)}
+.ask{border:1.5px solid var(--pri);background:var(--bg)}
+.ask p b{color:var(--pri)}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:28px 20px;text-align:center;color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--sub);font-weight:600;font-size:13px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.rules{grid-template-columns:minmax(0,1fr)}}
+.rules ul{margin:0;padding-left:18px}
+.rules li+li{margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips s{text-decoration:line-through;color:var(--sub);background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:8px;font-size:14px}
+.chips + p{margin-top:10px;font-size:14px;color:var(--sub)}
+.foot{margin-top:56px;color:var(--sub);font-size:13px}
+.concept{margin-bottom:12px;background:var(--pris)}
+.concept b{color:var(--pri)}
+.targets{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+@media(max-width:760px){.targets{grid-template-columns:minmax(0,1fr)}}
+.targets ul{margin:0;padding-left:18px}
+.targets li+li{margin-top:4px}
+.item+.item{margin-top:40px;padding-top:40px;border-top:1px solid var(--line)}
+.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sheet img{display:block;width:100%;border-radius:8px}
+.art.tall{max-width:420px;margin-inline:auto}
+.reply{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.reply small{display:block;color:var(--sub);font-size:13px;margin-bottom:4px}
+.url{color:var(--pri);overflow-wrap:anywhere}
+.tbd{color:var(--sub)}
+.story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:960px){.story{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.story{grid-template-columns:minmax(0,1fr)}}
+.story h3{color:var(--ink);font-size:16px}
+.story b{color:var(--pri)}
+.note{color:var(--sub);font-size:14px;margin:10px 0 24px}
+.cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+@media(max-width:760px){.cast{grid-template-columns:minmax(0,1fr)}}
+.cast .box{display:flex;gap:16px;align-items:center}
+.cast svg{flex:none;width:72px;height:84px}
+.cast .box:nth-child(2) svg{height:60px;width:96px}
+.cast h3{color:var(--ink);font-size:16px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 4px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="peng" viewBox="0 0 240 280">
+    <defs><clipPath id="pb"><path d="M120 26C176 26 213 84 215 160C217 226 178 262 120 262C62 262 23 226 25 160C27 84 64 26 120 26Z"/></clipPath>
+    <clipPath id="pl"><ellipse cx="90" cy="78" rx="25.5" ry="28.5"/></clipPath>
+    <clipPath id="pr"><ellipse cx="151" cy="76" rx="28.5" ry="31.5"/></clipPath></defs>
+    <ellipse cx="84" cy="263" rx="31" ry="12" fill="#FFB627"/>
+    <ellipse cx="156" cy="263" rx="31" ry="12" fill="#FFB627"/>
+    <ellipse cx="32" cy="184" rx="16" ry="42" fill="#1E2540" transform="rotate(18 32 184)"/>
+    <ellipse cx="208" cy="184" rx="16" ry="42" fill="#1E2540" transform="rotate(-18 208 184)"/>
+    <path d="M120 26C176 26 213 84 215 160C217 226 178 262 120 262C62 262 23 226 25 160C27 84 64 26 120 26Z" fill="#2B3456"/>
+    <g clip-path="url(#pb)"><ellipse cx="238" cy="175" rx="62" ry="140" fill="#1E2540"/><ellipse cx="120" cy="206" rx="68" ry="60" fill="#FFF6E6"/></g>
+    <path d="M113 30C104 14 114 2 128 6C120 10 118 18 122 30Z" fill="#2B3456"/>
+    <ellipse cx="90" cy="78" rx="24" ry="27" fill="#fff"/>
+    <g clip-path="url(#pl)"><circle cx="90" cy="86" r="10.1" fill="#1A1F2E"/><circle cx="93.6" cy="82.4" r="3.4" fill="#fff"/><rect x="62" y="47" width="56" height="34" fill="#2B3456"/></g>
+    <ellipse cx="151" cy="76" rx="27" ry="30" fill="#fff"/>
+    <g clip-path="url(#pr)"><circle cx="151" cy="84" r="11.3" fill="#1A1F2E"/><circle cx="155.05" cy="79.95" r="3.8" fill="#fff"/><rect x="120" y="42" width="62" height="36" fill="#2B3456"/></g>
+    <g transform="rotate(8 80 136)"><rect x="66" y="136" width="28" height="74" rx="8" fill="#E2453C"/><rect x="66" y="188" width="28" height="5" fill="#FFF6E6"/><rect x="66" y="198" width="28" height="5" fill="#FFF6E6"/></g>
+    <path d="M40 128Q120 162 200 128" fill="none" stroke="#B8322B" stroke-width="30" stroke-linecap="round" transform="translate(0 4)"/>
+    <path d="M40 128Q120 162 200 128" fill="none" stroke="#E2453C" stroke-width="30" stroke-linecap="round"/>
+    <path d="M110 113Q123 115 136 113Q133 119 123 120Q113 119 110 113Z" fill="#F08A24"/>
+    <path d="M102 104Q122 94 144 104Q140 114 123 115Q105 114 102 104Z" fill="#FFC43D"/>
+  </symbol>
+  <symbol id="iwashi" viewBox="0 0 100 50">
+    <defs><clipPath id="ib"><path d="M12 25C26 7 70 4 96 22C72 44 28 44 12 25Z"/></clipPath></defs>
+    <path d="M16 25L1 9Q6 25 1 41Z" fill="#5f86a8"/>
+    <path d="M44 38l10 9 6-10z" fill="#7d9fbf"/>
+    <path d="M12 25C26 7 70 4 96 22C72 44 28 44 12 25Z" fill="#c9dae8"/>
+    <g clip-path="url(#ib)"><path d="M0 0H100V20Q60 17 0 27Z" fill="#6f95b8"/><path d="M0 50H100V32Q60 38 0 30Z" fill="#eef4f8"/></g>
+    <g fill="#3f6688"><circle cx="38" cy="24" r="2.2"/><circle cx="48" cy="23" r="2.2"/><circle cx="58" cy="22.5" r="2.2"/></g>
+    <circle cx="79" cy="20" r="8.5" fill="#fff"/>
+    <circle cx="81" cy="21" r="4.6" fill="#1a1f2e"/>
+    <circle cx="82.6" cy="19.2" r="1.6" fill="#fff"/>
+    <path d="M90 28q3 1 5-1" stroke="#3f6688" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="74" cy="30" rx="3.5" ry="2" fill="#f4a7a0" opacity=".8"/>
+  </symbol>
+</svg>
+
+<main class="wrap">
+  <h1>Hana 마케팅 보드</h1>
+  <p class="lead">Claude가 쓴 글을 여기서 보고, 괜찮으면 채팅으로 "오케이"만 보내면 됩니다.</p>
+
+  <section style="margin-top:0">
+    <h2>확인할 글</h2>
+    <div id="draft"></div>
+  </section>
+
+  <section>
+    <h2>올린 글</h2>
+    <div id="done"></div>
+  </section>
+
+  <section>
+    <h2>공식 링크</h2>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>어디</th><th>주소</th><th>언제 쓰나</th></tr></thead>
+      <tbody id="links"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>세계관</h2>
+    <div class="box concept">
+      <h3>컨셉</h3>
+      <p><b>일도 노는 것도 귀찮은 펭귄 우체부와, 육지가 처음이라 다 신기한 정어리 통역사.</b> 펭귄은 배달 길에 제일 가까운 가게에 들어가 앉을 뿐이고, 구경과 통역은 정어리 몫입니다. 일본어 글은 둘이 한국을, 한국어 글은 둘이 일본을 돌아다닙니다.</p>
+    </div>
+    <div class="story">
+      <div class="box"><h3>남극에서</h3><p>펭귄은 남극 우체국에서 제일 게으른 우체부였다. 편지가 제일 적은 노선을 찾다가 <b>한국–일본 노선</b>에 지원했다. 지도로 보니 바다 하나만 건너면 끝이라 편해 보였다.</p></div>
+      <div class="box"><h3>와 보니</h3><p>두 나라 사람들은 서로 말을 걸고 싶어서 편지가 산더미였다. 게다가 펭귄은 한국어도 일본어도 못 해서 주소조차 읽지 못했다.</p></div>
+      <div class="box"><h3>첫 월급</h3><p>첫 월급으로 정어리 한 통을 받았다. 먹으려는 순간 한 마리가 외쳤다. "잠깐만요! 저 한국어랑 일본어 둘 다 해요!" 두 나라 사이 바다를 오가며 자란 정어리였다.</p></div>
+      <div class="box"><h3>안 먹은 이유</h3><p>펭귄은 잠깐 생각했다. 먹는 것도 귀찮았다. 그래서 그냥 안 먹었다. 정어리는 그걸 <b>"통역해 주면 안 먹는 계약"</b>이라고 믿고, 오늘도 가방 속에서 열심히 통역한다.</p></div>
+    </div>
+    <p class="note">앱과 이어지는 부분: 앱에서 편지를 보내려면 정어리 5마리를 낸다. 펭귄의 배달비다. 정어리 통역사는 그 얘기만 나오면 말을 돌린다.</p>
+    <div class="cast">
+      <div class="box">
+        <svg viewBox="0 0 240 280" aria-hidden="true"><use href="#peng"/></svg>
+        <div><h3>펭귄 우체부</h3>
+        <p>말은 울음소리뿐. 한국어 <b>꾸왁</b>, 일본어 <b>クワッ</b>. 일도 노는 것도 귀찮다. 더 걷기 싫어서 제일 가까운 가게에 들어가고, 새로 주문하기 싫어서 옆 사람 걸 따라 시킨다.</p></div>
+      </div>
+      <div class="box">
+        <svg viewBox="0 0 100 50" aria-hidden="true"><use href="#iwashi"/></svg>
+        <div><h3>정어리 통역사 <span class="tbd">(일본어로 イワシ)</span></h3>
+        <p>펭귄의 첫 월급이었다가 통역사가 됐다. 육지가 처음이라 뭐든 신기해한다. 공손한 존댓말로 통역하다가 펭귄의 귀찮은 속마음까지 다 말해 버린다. 계약이 끝날까 봐 늘 조금 긴장해 있다.</p></div>
+      </div>
+    </div>
+    <h2 style="margin-top:40px">글 쓰는 기준</h2>
+    <div class="targets">
+      <div class="box">
+        <h3>한국 타깃</h3>
+        <ul>
+          <li><b>누구:</b> 일본 여행을 자주 가거나 계획 중인 20~30대. 일본어를 배우고 싶은데 시작 못 한 사람</li>
+          <li><b>채널:</b> 인스타그램과 Threads 중심. 한국 X는 애니·J팝 팬덤 위주라 후순위</li>
+          <li><b>소재:</b> 일본 여행지에서 겪은 일 + 그때 쓴 일본어 한 마디</li>
+          <li><b>장소:</b> 오사카·후쿠오카·도쿄·삿포로를 돌아가며. 겨울엔 삿포로 눈축제, 후쿠오카 야타이</li>
+          <li><b>태그:</b> #일본여행 #일본어공부 #후쿠오카여행 #오사카여행</li>
+          <li><b>안 쓰는 소재:</b> 한일커플. 연애 앱으로 보이면 일본 규제 위험</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>일본 타깃</h3>
+        <ul>
+          <li><b>누구:</b> 한국 여행·한국어·K문화에 관심 있는 20~30대</li>
+          <li><b>채널:</b> X 중심</li>
+          <li><b>소재:</b> 한국 여행지에서 겪은 일 + 한국식 말·문화</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rules">
+      <div class="box">
+        <h3>말투</h3>
+        <ul>
+          <li>펭귄은 울음소리만, 정어리가 통역</li>
+          <li>정어리는 해요체, 일본어는 です・ます</li>
+          <li>글마다 장소 하나, 이야기 하나</li>
+          <li>여행 표현은 "오늘의 일본어/한국어" 칸으로 따로</li>
+          <li>앱 소개는 답글에서만</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>쓰지 않는 말</h3>
+        <div class="chips"><s>만남</s><s>인연</s><s>연애</s><s>出会い</s><s>恋人</s><s>デート</s><s>No.1</s><s>絶対</s></div>
+        <p>일본 出会い系 규제와 과장 광고를 피하려고 뺍니다.</p>
+      </div>
+      <div class="box">
+        <h3>채널</h3>
+        <ul>
+          <li>X: 140자, 링크는 답글에</li>
+          <li>Threads: 500자, 질문으로 끝내기</li>
+          <li>인스타: 그림 필수, 태그 3~5개</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">게시는 직접 합니다. 이 페이지는 Claude가 글을 쓸 때마다 갱신합니다.</p>
+</main>
+
+<script>
+{
+  const posts = [
+    {
+      id: 3,
+      status: "확인 대기 · 첫 게시물",
+      channel: "인스타그램 · 한국어",
+      place: "0화 · 6장 캐러셀",
+      text: "0화. 펭귄 우체부와 정어리 통역사\n\n정어리: 그날부터 제가 통역하고 있어요. 계약했거든요.\n펭귄: 꾸왁.\n정어리: …계약한 거 맞죠?\n\n다음 화부터 둘이 일본 여기저기 배달 다녀요.",
+      tags: "#인스타툰 #펭귄 #일본여행 #일본어공부",
+      bio: "ko",
+      why: "세계관을 먼저 보여 주는 첫 게시물입니다. 이걸 보고 나면 뒤에 오는 여행 글에서 펭귄이 왜 울기만 하는지, 정어리가 왜 통역하는지 바로 이해됩니다. 마지막 대사는 펭귄이 그냥 귀찮아서 안 먹었다는 걸 정어리만 모른다는 농담입니다.",
+      checks: ["쓰지 않는 말 없음", "해시태그 4개", "캡션에 링크 없음, 프로필 링크에 걸기"],
+      imgs: [1,2,3,4,5,6].map(i => `ep0-ko-${i}.png`), ratio: "tall",
+      posted: "", link: ""
+    },
+    {
+      id: 4,
+      status: "확인 대기 · 첫 게시물",
+      channel: "X · 일본어",
+      place: "0화 · 4컷 만화",
+      text: "第0話　ペンギン配達員とイワシ通訳\nイワシ「あの日から通訳をしています。契約したので」\nペンギン「クワッ。」\nイワシ「…契約しましたよね？」",
+      tags: "#漫画が読めるハッシュタグ",
+      ko: "0화. 펭귄 우체부와 정어리 통역사\n정어리 \"그날부터 통역하고 있어요. 계약했거든요\"\n펭귄 \"꾸왁.\"\n정어리 \"…계약한 거 맞죠?\"",
+      reply: { text: "韓国・日本が好きな人と話せるアプリ「Hana」、準備中。", ko: "한국·일본을 좋아하는 사람과 이야기하는 앱 Hana, 준비 중.", link: "ja" },
+      why: "3번과 같은 만화의 일본어판입니다. #漫画が読めるハッシュタグ 는 일본 X에서 만화를 올릴 때 널리 쓰는 태그입니다.",
+      checks: ["쓰지 않는 말 없음", "140자 안", "본문에 링크 없음, 답글에 링크"],
+      img: "ep0-ja.png", ratio: "tall",
+      posted: "", link: ""
+    },
+    {
+      id: 2,
+      status: "확인 대기",
+      channel: "인스타그램 · 한국어",
+      place: "후쿠오카 나카스 야타이",
+      text: "펭귄: 꾸왁. 꾸와악.\n정어리: 더 걷기 싫어서 제일 가까운 야타이에 앉았대요.\n\n펭귄: 꾸왁!!\n정어리: 옆자리 아저씨 따라서 \"카에다마!\" 외친 거예요. 국물은 두고 면만 더 달라는 뜻인데, 새로 주문하는 것보다 편해서래요.\n\n오늘의 일본어\n替え玉(かえだま) 카에다마 = 면 추가요\n\n정어리: 다음 배달지 추천해 주세요. 수산시장만 빼고요.",
+      tags: "#일본여행 #후쿠오카여행 #일본어공부 #야타이",
+      bio: "ko",
+      why: "한국 타깃 첫 글입니다. 겨울에 많이 가는 후쿠오카 야타이와 바로 써먹는 일본어 한 마디를 묶었습니다. 마지막 줄은 댓글을 부르면서 정어리 캐릭터도 보여 줍니다.",
+      checks: ["쓰지 않는 말 없음", "해시태그 4개", "캡션에 링크 없음, 프로필 링크에 걸기"],
+      art: "yatai", ratio: "tall",
+      posted: "", link: ""
+    },
+    {
+      id: 1,
+      status: "확인 대기",
+      channel: "X · 일본어",
+      place: "서울 광장시장",
+      text: "ペンギン「クワッ。クワワッ。」\nイワシ「歩くのが面倒なので、いちばん近い食堂に入るそうです」\n食堂のおばちゃん「ご飯食べた？」\nイワシ「韓国ではこれがあいさつなんです。…あ、ピンデトッが出てきました」",
+      tags: "#韓国旅行",
+      ko: "펭귄 \"꾸왁. 꾸와악.\"\n정어리 \"걷기 귀찮아서 제일 가까운 식당에 들어가겠대요\"\n식당 아주머니 \"밥 먹었어?\"\n정어리 \"한국에선 이게 인사예요. …아, 빈대떡 나왔어요\"",
+      reply: { text: "韓国・日本が好きな人と話せるアプリ「Hana」、準備中。", ko: "한국·일본을 좋아하는 사람과 이야기하는 앱 Hana, 준비 중.", link: "ja" },
+      why: "일본 타깃 첫 글입니다. 일본 여행객에게 익숙한 광장시장과 한국식 인사 \"밥 먹었어?\"를 엮었습니다. 일본 SNS에 흔한 「訳：」 자막 놀이처럼 정어리가 통역합니다.",
+      checks: ["쓰지 않는 말 없음", "140자 안", "본문에 링크 없음, 답글에 링크"],
+      art: "market",
+      posted: "", link: ""
+    }
+  ];
+
+  // url이 비어 있으면 "주소 정해지면 넣기"로 보인다
+  const links = [
+    { key: "ko", name: "랜딩 페이지 (한국어)", url: "", use: "한국어 글의 답글" },
+    { key: "ja", name: "랜딩 페이지 (일본어)", url: "", use: "일본어 글의 답글" },
+    { key: "ios", name: "App Store", url: "", use: "출시 후 모든 답글" },
+    { key: "android", name: "Google Play", url: "", use: "출시 후 모든 답글" }
+  ];
+  const linkCell = l => l && l.url ? `<a class="url" href="${esc(l.url)}">${esc(l.url)}</a>` : `<span class="tbd">주소 정해지면 넣기</span>`;
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+  // X 기준: 한글·일본어는 2로 세서 280까지 = 140자
+  const xLen = s => Math.ceil([...s].reduce((n, c) => n + (c.codePointAt(0) > 0x10FF ? 2 : 1), 0) / 2);
+
+  const arts = {
+    market: `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="시장 식당 카운터에서 빈대떡을 받은 펭귄 우체부">
+      <rect width="320" height="200" fill="#fff4e3"/>
+      <g>${Array.from({length: 10}, (_, i) => `<rect x="${i*32}" y="0" width="32" height="44" fill="${i % 2 ? '#fff' : '#e2453c'}"/><circle cx="${i*32+16}" cy="44" r="16" fill="${i % 2 ? '#fff' : '#e2453c'}"/>`).join("")}</g>
+      <rect x="0" y="0" width="320" height="8" fill="#b8322b"/>
+      <use href="#peng" x="40" y="54" width="110" height="138"/>
+      <path d="M72 98L136 130" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>
+      <use href="#iwashi" x="124" y="98" width="44" height="22" transform="rotate(-35 146 112)"/>
+      <rect x="124" y="120" width="28" height="24" rx="4" fill="#c8873e"/>
+      <path d="M124 124h28v6q-14 6-28 0z" fill="#a86c2c"/>
+      <rect x="0" y="148" width="320" height="52" fill="#b7794a"/>
+      <rect x="0" y="144" width="320" height="8" fill="#d39a63"/>
+      <ellipse cx="222" cy="146" rx="48" ry="10" fill="#fff"/>
+      <ellipse cx="222" cy="141" rx="35" ry="9" fill="#d08a3c"/>
+      <g fill="#a8642a"><ellipse cx="208" cy="140" rx="5" ry="2"/><ellipse cx="230" cy="143" rx="6" ry="2"/><ellipse cx="238" cy="138" rx="4" ry="1.6"/></g>
+      <g fill="#5aa43f"><rect x="216" y="137" width="6" height="2" rx="1"/><rect x="226" y="140" width="5" height="2" rx="1"/><rect x="200" y="143" width="5" height="2" rx="1"/></g>
+      <path d="M212 126q-6-8 0-16M226 124q-6-8 0-16" stroke="#c9b9a3" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <rect x="170" y="58" width="132" height="56" rx="16" fill="#fff"/>
+      <path d="M290 108l26 10-12-20z" fill="#fff"/>
+      <text x="236" y="83" text-anchor="middle" font-size="17" font-weight="700" fill="#191f28">ご飯食べた？</text>
+      <text x="236" y="103" text-anchor="middle" font-size="12.5" fill="#6b7684">밥 먹었어?</text>
+      <rect x="12" y="166" width="124" height="24" rx="12" fill="#fff"/>
+      <circle cx="27" cy="178" r="5" fill="#e2453c"/>
+      <text x="38" y="182.5" font-size="11.5" font-weight="600" fill="#191f28">ソウル・広蔵市場</text>
+    </svg>`,
+    yatai: `<svg viewBox="0 0 320 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="밤의 야타이에서 라멘 앞에 앉은 펭귄 우체부">
+      <defs><linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a33"/><stop offset="1" stop-color="#26305a"/></linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#ffe7b0"/><stop offset="1" stop-color="#f6c76e"/></radialGradient></defs>
+      <rect width="320" height="400" fill="url(#night)"/>
+      <g fill="#fff">${[[30,22,1.4],[88,40,1],[150,18,1.6],[206,34,1],[268,16,1.3],[300,52,1]].map(([x,y,r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>
+      <rect x="0" y="118" width="320" height="196" fill="url(#glow)"/>
+      <rect x="0" y="80" width="320" height="40" fill="#e2453c"/>
+      <g fill="#b8322b">${Array.from({length: 8}, (_, i) => `<rect x="${i*40+36}" y="80" width="4" height="40"/>`).join("")}</g>
+      <rect x="0" y="76" width="320" height="8" fill="#1e2540"/>
+      <text x="160" y="107" text-anchor="middle" font-size="18" font-weight="800" fill="#fff" letter-spacing="6">博多ラーメン</text>
+      <path d="M44 120v10" stroke="#1e2540" stroke-width="2"/>
+      <ellipse cx="44" cy="158" rx="22" ry="28" fill="#e2453c"/>
+      <rect x="32" y="128" width="24" height="5" rx="2" fill="#1e2540"/>
+      <rect x="32" y="183" width="24" height="5" rx="2" fill="#1e2540"/>
+      <text x="44" y="153" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">屋</text>
+      <text x="44" y="169" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">台</text>
+      <use href="#peng" x="60" y="140" width="150" height="188"/>
+      <path d="M100 202L180 246" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/>
+      <use href="#iwashi" x="166" y="204" width="58" height="29" transform="rotate(-35 195 220)"/>
+      <rect x="168" y="234" width="34" height="30" rx="5" fill="#c8873e"/>
+      <path d="M168 239h34v7q-17 7-34 0z" fill="#a86c2c"/>
+      <rect x="0" y="300" width="320" height="100" fill="#7a4a2a"/>
+      <rect x="0" y="294" width="320" height="10" fill="#a8693d"/>
+      <path d="M196 292h84q-4 34-42 34t-42-34z" fill="#fff"/>
+      <path d="M196 292h84q-1 6-3 11h-78q-2-5-3-11z" fill="#1e2540"/>
+      <ellipse cx="238" cy="292" rx="42" ry="7" fill="#f3e3c3"/>
+      <path d="M212 291q8-4 16 0t16 0t16 0" stroke="#f6d58a" stroke-width="2.5" fill="none"/>
+      <circle cx="252" cy="289" r="6" fill="#fff"/><circle cx="252" cy="289" r="2.5" fill="#f2b93b"/>
+      <rect x="226" y="286" width="12" height="3" rx="1.5" fill="#5aa43f"/>
+      <path d="M268 250l26 44M276 248l24 44" stroke="#d9b98a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M226 278q-7-10 0-20M244 276q-7-10 0-20" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="196" y="126" width="112" height="64" rx="16" fill="#fff"/>
+      <path d="M212 190l-16 14 32-14z" fill="#fff"/>
+      <text x="252" y="156" text-anchor="middle" font-size="21" font-weight="800" fill="#191f28">꾸왁!!</text>
+      <text x="252" y="178" text-anchor="middle" font-size="12" fill="#6b7684">통역: 替え玉！</text>
+      <rect x="14" y="356" width="150" height="28" rx="14" fill="#fff"/>
+      <circle cx="31" cy="370" r="5.5" fill="#e2453c"/>
+      <text x="43" y="374.5" font-size="12.5" font-weight="600" fill="#191f28">후쿠오카 · 나카스</text>
+    </svg>`
+  };
+
+
+  const draft = posts.filter(p => !p.posted);
+  const done = posts.filter(p => p.posted);
+
+  const isX = p => p.channel.startsWith("X");
+  const len = p => { const s = p.text + "\n" + p.tags; return isX(p) ? `${xLen(s)} / 140자` : `${[...s].length} / ${p.channel.startsWith("Threads") ? 500 : "2,200"}자`; };
+  const linkBox = p => p.reply
+    ? `<div class="reply"><small>답글로 바로 이어서 달기</small>${esc(p.reply.text)}<br>${linkCell(links.find(l => l.key === p.reply.link))}</div>`
+    : p.bio ? `<div class="reply"><small>링크는 프로필에 걸기</small>${linkCell(links.find(l => l.key === p.bio))}</div>` : "";
+
+  document.getElementById("draft").innerHTML = draft.length ? draft.map(d => `<div class="grid item">
+    <article class="post">
+      <div class="who">
+        <div class="av"><svg viewBox="0 0 240 280"><use href="#peng"/></svg></div>
+        <div><b>Hana</b><span>펭귄 우체부와 정어리</span></div>
+        <span class="chan">${esc(d.channel)}</span>
+      </div>
+      <p class="text">${esc(d.text)}\n<span class="tag">${esc(d.tags)}</span></p>
+      ${d.imgs ? `<div class="sheet">${d.imgs.map((s, i) => `<img src="${esc(s)}" alt="${i + 1}번째 장">`).join("")}</div>` : `<div class="art${d.ratio === "tall" ? " tall" : ""}" style="aspect-ratio:${d.ratio === "tall" ? "4/5" : "16/10"}">${d.img ? `<img src="${esc(d.img)}" alt="0화 4컷 만화" style="display:block;width:100%;height:100%;object-fit:cover">` : arts[d.art] || ""}</div>`}
+      <div class="meta"><span>${esc(d.place)}</span><span>${len(d)}</span></div>
+      ${linkBox(d)}
+    </article>
+    <div class="panel">
+      <div><span class="status"><i></i>${d.id}번 · ${esc(d.status)}</span></div>
+      ${d.ko ? `<div class="box"><h3>한국어 뜻</h3><p class="ko">${esc(d.ko)}</p>${d.reply ? `<p class="ko" style="margin-top:10px;color:var(--sub)">답글: ${esc(d.reply.ko)}</p>` : ""}</div>` : ""}
+      <div class="box"><h3>이 글을 고른 이유</h3><p>${esc(d.why)}</p></div>
+      <div class="box"><h3>검사</h3><ul class="checks">
+        ${(d.checks || []).map(c => `<li>${esc(c)}</li>`).join("")}
+      </ul></div>
+      <div class="box ask"><p>괜찮으면 채팅에 <b>${d.id}번 오케이</b>, 고칠 게 있으면 그대로 말해 주세요.</p></div>
+    </div>
+  </div>`).join("") : `<div class="empty">지금 확인할 글이 없습니다.</div>`;
+
+  document.getElementById("done").innerHTML = done.length ? `
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th>날짜</th><th>채널</th><th>내용</th><th>링크</th></tr></thead>
+      <tbody>${done.map(p => `<tr><td style="white-space:nowrap">${esc(p.posted)}</td><td style="white-space:nowrap">${esc(p.channel)}</td><td>${esc(p.ko.split("\n")[0])}</td><td>${p.link ? `<a href="${esc(p.link)}">보기</a>` : ""}</td></tr>`).join("")}</tbody>
+    </table></div>` : `<div class="empty">아직 올린 글이 없습니다.</div>`;
+
+  document.getElementById("links").innerHTML = links.map(l => `<tr><td style="white-space:nowrap">${esc(l.name)}</td><td>${linkCell(l)}</td><td>${esc(l.use)}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>

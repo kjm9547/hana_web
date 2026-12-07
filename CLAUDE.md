@@ -1,5 +1,9 @@
 # Hana
 
+## 마케팅
+
+SNS 마케팅 작업은 `marketing/README.md`를 먼저 읽는다. 진행 상태, 세계관·캐릭터, 말투, 금지어, 그림 만드는 법이 모두 거기에 있다.
+
 ## 디자인
 
 - 디자인 시스템: https://claude.ai/artifact/KnWiJBzG4iTrXPukzzkcbf — 원본은 `app/src/global.css`. 토큰은 코드를 먼저 고치고 디자인 시스템에 반영한다.
