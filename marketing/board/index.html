@@ -181,7 +181,7 @@ th{color:var(--sub);font-weight:600;font-size:13px}
         <h3>한국 타깃</h3>
         <ul>
           <li><b>누구:</b> 일본 여행을 자주 가거나 계획 중인 20~30대. 일본어를 배우고 싶은데 시작 못 한 사람</li>
-          <li><b>채널:</b> 인스타그램과 Threads 중심. 한국 X는 애니·J팝 팬덤 위주라 후순위</li>
+          <li><b>채널:</b> 인스타그램. 한국 X는 애니·J팝 팬덤 위주라 후순위</li>
           <li><b>소재:</b> 일본 여행지에서 겪은 일 + 그때 쓴 일본어 한 마디</li>
           <li><b>장소:</b> 오사카·후쿠오카·도쿄·삿포로를 돌아가며. 겨울엔 삿포로 눈축제, 후쿠오카 야타이</li>
           <li><b>태그:</b> #일본여행 #일본어공부 #후쿠오카여행 #오사카여행</li>
@@ -217,7 +217,6 @@ th{color:var(--sub);font-weight:600;font-size:13px}
         <h3>채널</h3>
         <ul>
           <li>X: 140자, 링크는 답글에</li>
-          <li>Threads: 500자, 질문으로 끝내기</li>
           <li>인스타: 그림 필수, 태그 3~5개</li>
         </ul>
       </div>
@@ -370,7 +369,7 @@ th{color:var(--sub);font-weight:600;font-size:13px}
   const done = posts.filter(p => p.posted);
 
   const isX = p => p.channel.startsWith("X");
-  const len = p => { const s = p.text + "\n" + p.tags; return isX(p) ? `${xLen(s)} / 140자` : `${[...s].length} / ${p.channel.startsWith("Threads") ? 500 : "2,200"}자`; };
+  const len = p => { const s = p.text + "\n" + p.tags; return isX(p) ? `${xLen(s)} / 140자` : `${[...s].length} / 2,200자`; };
   const linkBox = p => p.reply
     ? `<div class="reply"><small>답글로 바로 이어서 달기</small>${esc(p.reply.text)}<br>${linkCell(links.find(l => l.key === p.reply.link))}</div>`
     : p.bio ? `<div class="reply"><small>링크는 프로필에 걸기</small>${linkCell(links.find(l => l.key === p.bio))}</div>` : "";
