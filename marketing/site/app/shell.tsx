@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { type Lang, T } from './landing';
-import './globals.css';
+import './ui.css';
 
 // 언어마다 루트 레이아웃이 따로라(<html lang>이 달라서) 공통 부분을 여기 둔다
 // SITE_URL: 배포 도메인 (OG 이미지 절대 주소용). 예) SITE_URL=https://hana.example npm run build
@@ -12,6 +12,15 @@ export const meta = (lang: Lang): Metadata => ({
   icons: '/img/favicon.png',
   openGraph: { title: T[lang].title, description: T[lang].description, images: '/img/icon.png' },
   alternates: { languages: { ko: '/', ja: '/ja/' } },
+});
+
+/** 사전예약 페이지: 제목과 언어 짝 주소만 다르다 */
+export const preregMeta = (lang: Lang): Metadata => ({
+  ...meta(lang),
+  title: T[lang].preregTitle,
+  description: T[lang].preregDesc,
+  openGraph: { title: T[lang].preregTitle, description: T[lang].preregDesc, images: '/img/icon.png' },
+  alternates: { languages: { ko: '/prereg/', ja: '/ja/prereg/' } },
 });
 
 export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
@@ -27,3 +36,10 @@ export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
     </html>
   );
 }
+
+/** 개인정보처리방침 페이지 */
+export const privacyMeta = (lang: Lang): Metadata => ({
+  ...meta(lang),
+  title: `${T[lang].privacy} · Hana`,
+  alternates: { languages: { ko: '/privacy/', ja: '/ja/privacy/' } },
+});
