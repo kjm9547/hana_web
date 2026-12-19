@@ -1,6 +1,11 @@
 'use client';
 
+import { cn } from 'cn';
+import { ArrowRight, Check, Mic, PhoneOff } from 'lucide-react';
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Toggle } from '@/components/ui/toggle';
 import type { Lang } from './landing';
 import { Penguin } from './penguin';
 
@@ -31,16 +36,6 @@ const D = {
   },
 };
 
-const ICON = {
-  mic: '<path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/>',
-  phoneOff: '<path d="M10.1 13.9a14 14 0 0 0 3.732 2.668 1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2 18 18 0 0 1-12.728-5.272"/><path d="M22 2 2 22"/><path d="M4.76 13.582A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 .244.473"/>',
-  arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
-  check: '<path d="M20 6 9 17l-5-5"/>',
-};
-export const Icon = ({ d, size = 20 }: { d: string; size?: number }) => (
-  <svg className="ic" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: d }} />
-);
-
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 
 /** 1초마다 오르는 시계. on이 꺼지면 0으로 */
@@ -54,6 +49,13 @@ function useSeconds(on: boolean) {
   }, [on]);
   return s;
 }
+
+// 폰 세 대: [화면 번호, 위치(--tx, 좁은 화면은 ±150px), 크기·높이, 솟는 지연, 시차 깊이]
+const PHONES = [
+  [3, '[--tx:calc(-1*clamp(200px,23vw,300px))] max-[520px]:[--tx:-150px]', 'top-[22%] z-1 w-[clamp(200px,22vw,290px)] max-[860px]:opacity-90', '.45s', 18],
+  [1, '[--tx:0px]', 'top-[9%] z-2 w-[clamp(230px,26vw,340px)]', '.3s', 10],
+  [4, '[--tx:clamp(200px,23vw,300px)] max-[520px]:[--tx:150px]', 'top-[22%] z-1 w-[clamp(200px,22vw,290px)] max-[860px]:opacity-90', '.55s', 18],
+] as const;
 
 // ───────────── 히어로: 마우스를 따라 폰이 깊이감 있게 움직이고, 펭귄이 커서를 쳐다본다 ─────────────
 export function HeroStage({ lang }: { lang: Lang }) {
@@ -77,12 +79,19 @@ export function HeroStage({ lang }: { lang: Lang }) {
     return () => removeEventListener('pointermove', onMove);
   }, []);
   return (
-    <div className="stage-wrap" ref={ref}>
-      <div className="peek" ref={peek}><Penguin /></div>
-      <div className="stage">
-        {([[3, 'ph-l', 18], [1, 'ph-c', 10], [4, 'ph-r', 18]] as const).map(([n, cls, depth]) => (
-          <div key={n} className={`ph ${cls}`} style={{ '--depth': depth } as CSSProperties}>
-            <img src={`/img/${lang}-${n}.png`} alt="" width={1000} height={2066} />
+    <div className="relative mx-auto mt-[clamp(72px,9vw,120px)] max-w-[1240px] px-5" ref={ref}>
+      {/* 펭귄: 무대 뒤에 있다가 고개를 내민다 (무대가 몸을 가린다) */}
+      <div className="peek absolute top-0 right-[14%] w-[clamp(120px,15vw,200px)] animate-peek [transform:translateY(-58%)] *:block *:h-auto *:w-full" ref={peek}>
+        <Penguin />
+      </div>
+      <div className="relative z-1 h-[clamp(420px,52vw,680px)] overflow-hidden rounded-[clamp(28px,3vw,40px)] bg-primary">
+        {PHONES.map(([n, tx, size, delay, depth]) => (
+          <div
+            key={n}
+            className={cn('absolute left-1/2 drop-shadow-[0_30px_50px_rgba(5,40,80,.35)] transition-[translate] duration-900 ease-expo', tx, size)}
+            // 폰 위치(--tx) + 마우스 시차(--mx/--my × 깊이). 솟아오르는 건 안의 img가 따로 맡는다
+            style={{ '--depth': depth, translate: 'calc(-50% + var(--tx) + var(--mx, 0) * var(--depth) * 1px) calc(var(--my, 0) * var(--depth) * 1px)' } as CSSProperties}>
+            <img className="w-full animate-rise" style={{ animationDelay: delay }} src={`/img/${lang}-${n}.png`} alt="" width={1000} height={2066} />
           </div>
         ))}
       </div>
@@ -92,6 +101,7 @@ export function HeroStage({ lang }: { lang: Lang }) {
 
 // ───────────── 인연이 되기까지: 왼쪽 단계가 지나가면 오른쪽 폰 화면이 바뀐다 ─────────────
 const SCREEN = [3, 1, 2, 4, 5]; // 단계별 앱 화면 번호 (store/shots.html)
+const PHONE_SHADOW = 'drop-shadow-[0_30px_50px_rgba(25,31,40,.16)]';
 
 export function Story({ lang }: { lang: Lang }) {
   const d = D[lang];
@@ -116,26 +126,44 @@ export function Story({ lang }: { lang: Lang }) {
   ];
 
   return (
-    <section className="story wrap">
-      <h2 className="sec-title reveal">{d.story}</h2>
-      <div className="story-grid">
-        <div className="steps">
+    <section className="wrap pt-[clamp(120px,14vw,200px)]">
+      <h2 className="reveal text-center text-[clamp(34px,5vw,60px)] leading-[1.18] font-bold tracking-[-0.04em]">{d.story}</h2>
+      <div className="mt-[clamp(24px,4vw,48px)] grid grid-cols-[1fr_minmax(280px,360px)] gap-[clamp(40px,7vw,120px)] max-[860px]:grid-cols-1">
+        <div className="pb-[14vh] max-[860px]:pb-0">
           {d.steps.map((title, i) => (
-            <div key={i} ref={(el) => { steps.current[i] = el; }} data-i={i} className={`step${active === i ? ' on' : ''}`}>
-              <span className="num">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{title}</h3>
-              <div className="demo">{demos[i]}</div>
-              <img className="ph-inline" src={`/img/${lang}-${SCREEN[i]}.png`} alt="" loading="lazy" width={1000} height={2066} />
+            <div
+              key={i}
+              ref={(el) => { steps.current[i] = el; }}
+              data-i={i}
+              data-on={active === i}
+              // 모바일: 고정 폰 대신 단계마다 폰을 넣고, 흐리게 하지 않는다
+              className="flex min-h-[88vh] flex-col justify-center opacity-30 transition-opacity duration-500 ease-expo data-[on=true]:opacity-100 max-[860px]:min-h-0 max-[860px]:py-14 max-[860px]:opacity-100">
+              <span className="text-[15px] font-bold text-primary tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="mt-3 text-[clamp(30px,3.4vw,46px)] leading-[1.24] font-bold tracking-[-0.04em]">{title}</h3>
+              <div className="mt-9 max-w-[520px] max-[860px]:max-w-none">{demos[i]}</div>
+              <img className={cn('mx-auto mt-10 hidden w-[min(280px,72%)] max-[860px]:block', PHONE_SHADOW)} src={`/img/${lang}-${SCREEN[i]}.png`} alt="" loading="lazy" width={1000} height={2066} />
             </div>
           ))}
         </div>
-        <div className="sticky" aria-hidden>
-          <div className="screens">
+        <div className="sticky top-16 flex h-[calc(100vh-64px)] flex-col items-center justify-center gap-6 self-start max-[860px]:hidden" aria-hidden>
+          <div className="relative aspect-[1000/2066] max-h-[76vh] w-full">
             {SCREEN.map((n, i) => (
-              <img key={i} className={active === i ? 'on' : ''} src={`/img/${lang}-${n}.png`} alt="" width={1000} height={2066} />
+              <img
+                key={i}
+                data-on={active === i}
+                className={cn('absolute inset-0 size-full translate-y-6 scale-96 object-contain opacity-0 transition-[opacity,translate,scale] duration-700 ease-expo data-[on=true]:translate-y-0 data-[on=true]:scale-100 data-[on=true]:opacity-100', PHONE_SHADOW)}
+                src={`/img/${lang}-${n}.png`}
+                alt=""
+                width={1000}
+                height={2066}
+              />
             ))}
           </div>
-          <div className="dots">{SCREEN.map((_, i) => <i key={i} className={active === i ? 'on' : ''} />)}</div>
+          <div className="flex gap-1.5">
+            {SCREEN.map((_, i) => (
+              <i key={i} data-on={active === i} className="h-1.5 w-1.5 rounded-full bg-grey-300 transition-all duration-400 ease-expo data-[on=true]:w-5 data-[on=true]:bg-primary" />
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -144,16 +172,21 @@ export function Story({ lang }: { lang: Lang }) {
 
 type Copy = (typeof D)['ko'];
 
+// 체험 상자: 앱 화면처럼 둥근 면. 파란 면(랜덤 통화)과 남색 면(오늘의 표현)은 안의 요소가 하나씩 떠오른다
+const PANEL = 'rounded-[28px] p-8 max-[520px]:px-5 max-[520px]:py-7';
+
 /** 01 관심사 고르기 */
 function Interests({ d }: { d: Copy }) {
   const [picked, setPicked] = useState(() => new Set([0, 3]));
-  const toggle = (i: number) => setPicked((p) => { const n = new Set(p); if (n.has(i)) n.delete(i); else n.add(i); return n; });
+  const toggle = (i: number, on: boolean) =>
+    setPicked((p) => { const n = new Set(p); if (on) n.add(i); else n.delete(i); return n; });
   return (
-    <div className="chips">
+    <div className="flex flex-wrap gap-2">
       {d.interests.map((name, i) => (
-        <button key={i} type="button" aria-pressed={picked.has(i)} className="chip" onClick={() => toggle(i)}>
-          {picked.has(i) && <Icon d={ICON.check} size={16} />}{name}
-        </button>
+        <Toggle key={i} variant="chip" size="chip" pressed={picked.has(i)} onPressedChange={(on) => toggle(i, on)}>
+          {picked.has(i) && <Check className="animate-pop" />}
+          {name}
+        </Toggle>
       ))}
     </div>
   );
@@ -168,37 +201,44 @@ function Match({ d }: { d: Copy }) {
     if (st === 'search') { const id = setTimeout(() => setSt('found'), 3200); return () => clearTimeout(id); }
     if (st === 'connect') { const id = setTimeout(() => setSt('call'), 1400); return () => clearTimeout(id); }
   }, [st]);
+  const name = <b className="text-[22px] font-bold">{m.name}</b>;
+  const muted = 'text-[15px] text-white/72 tabular-nums';
   return (
-    <div className={`match ${st}`}>
-      {st === 'idle' && <button type="button" className="btn primary" onClick={() => setSt('search')}>{m.start}</button>}
+    <div className={cn(PANEL, 'flex min-h-[340px] flex-col items-center justify-center gap-2 bg-primary text-center text-white *:animate-[fade-up_.5s_var(--ease-expo)_both]')}>
+      {st === 'idle' && <Button variant="white" size="lg" onClick={() => setSt('search')}>{m.start}</Button>}
       {st === 'search' && (
         <>
-          <img className="face seek" src="/img/face-sideeye.svg" alt="" />
-          <b>{m.waiting}</b><span className="muted">{mmss(t)}</span>
-          <button type="button" className="btn ghost" onClick={() => setSt('idle')}>{m.stop}</button>
+          <img className="mb-1 w-24 animate-seek" src="/img/face-sideeye.svg" alt="" />
+          <b className="text-[22px] font-bold">{m.waiting}</b>
+          <span className={muted}>{mmss(t)}</span>
+          <Button variant="glass" size="lg" className="mt-2" onClick={() => setSt('idle')}>{m.stop}</Button>
         </>
       )}
       {(st === 'found' || st === 'connect') && (
         <>
-          <span className="tag">{m.matched}</span>
-          <img className="face" src="/img/face-hello.svg" alt="" />
-          <b className="name">{m.name}</b><span className="muted">{m.meta}</span>
-          <div className="mini-chips">{m.likes.map((l) => <span key={l}>{l}</span>)}</div>
+          <span className="mb-2 text-sm font-bold text-white/80">{m.matched}</span>
+          <img className="mb-1 w-24" src="/img/face-hello.svg" alt="" />
+          {name}
+          <span className={muted}>{m.meta}</span>
+          <div className="mt-1.5 mb-2.5 flex gap-1.5">
+            {m.likes.map((l) => <Badge key={l} className="bg-white/16 px-[11px] py-[5px] text-[13px] font-semibold text-white">{l}</Badge>)}
+          </div>
           {st === 'found' ? (
-            <div className="row">
-              <button type="button" className="btn ghost" onClick={() => setSt('idle')}>{m.decline}</button>
-              <button type="button" className="btn primary" onClick={() => setSt('connect')}>{m.accept}</button>
+            <div className="mt-2 flex gap-2.5">
+              <Button variant="glass" size="lg" className="min-w-[110px]" onClick={() => setSt('idle')}>{m.decline}</Button>
+              <Button variant="white" size="lg" className="min-w-[110px]" onClick={() => setSt('connect')}>{m.accept}</Button>
             </div>
-          ) : <span className="muted pulse">{m.connecting}</span>}
+          ) : <span className={cn(muted, 'animate-pulse-soft!')}>{m.connecting}</span>}
         </>
       )}
       {st === 'call' && (
         <>
-          <img className="face" src="/img/face-hello.svg" alt="" />
-          <b className="name">{m.name}</b><span className="timer">{mmss(t)}</span>
-          <div className="row">
-            <span className="round mute"><Icon d={ICON.mic} size={22} /></span>
-            <button type="button" className="round end" aria-label={m.hangUp} onClick={() => setSt('idle')}><Icon d={ICON.phoneOff} size={22} /></button>
+          <img className="mb-1 w-24" src="/img/face-hello.svg" alt="" />
+          {name}
+          <span className={muted}>{mmss(t)}</span>
+          <div className="mt-2 flex gap-2.5">
+            <span className="inline-flex size-[60px] items-center justify-center rounded-full bg-white/16"><Mic className="size-[22px]" /></span>
+            <Button variant="destructive" size="icon" aria-label={m.hangUp} onClick={() => setSt('idle')}><PhoneOff /></Button>
           </div>
         </>
       )}
@@ -206,7 +246,7 @@ function Match({ d }: { d: Copy }) {
   );
 }
 
-/** 03 오늘의 표현: 눌러서 넘기고, 이 단계에 있으면 저절로 넘어간다 */
+/** 03 오늘의 표현: 눌러서 넘기고, 이 단계에 있으면 저절로 넘어간다 (남색은 오늘의 표현에만) */
 function Phrase({ d, on }: { d: Copy; on: boolean }) {
   const [i, setI] = useState(0);
   useEffect(() => {
@@ -216,12 +256,19 @@ function Phrase({ d, on }: { d: Copy; on: boolean }) {
   }, [on, d.phrases.length, i]);
   const [big, small] = d.phrases[i];
   return (
-    <div className="phrase">
-      <span className="label">{d.phraseLabel}</span>
-      <div key={i} className="swap"><b>{big}</b><span>{small}</span></div>
-      <div className="foot">
-        <div className="bars">{d.phrases.map((_, k) => <i key={k} className={k === i ? 'on' : ''} />)}</div>
-        <button type="button" className="next" onClick={() => setI((v) => (v + 1) % d.phrases.length)}>{d.next}<Icon d={ICON.arrow} size={16} /></button>
+    <div className={cn(PANEL, 'flex min-h-[260px] flex-col bg-navy text-white')}>
+      <span className="text-sm font-bold text-white/70">{d.phraseLabel}</span>
+      <div key={i} className="mt-7 mb-8 flex animate-[fade-up_.6s_var(--ease-expo)_both] flex-col gap-2.5">
+        <b className="text-[clamp(26px,2.8vw,34px)] leading-[1.3] font-bold tracking-[-0.03em]">{big}</b>
+        <span className="text-[17px] text-white/72">{small}</span>
+      </div>
+      <div className="mt-auto flex items-center justify-between">
+        <div className="flex gap-1">
+          {d.phrases.map((_, k) => <i key={k} data-on={k === i} className="h-1 w-4 rounded-sm bg-white/24 transition-colors data-[on=true]:bg-white" />)}
+        </div>
+        <Button variant="glass" size="sm" className="gap-1 pr-3.5" onClick={() => setI((v) => (v + 1) % d.phrases.length)}>
+          {d.next}<ArrowRight className="size-4" />
+        </Button>
       </div>
     </div>
   );
@@ -236,10 +283,17 @@ function Chat({ d, on }: { d: Copy; on: boolean }) {
     return () => clearTimeout(id);
   }, [on, n, d.chat.length]);
   const typing = on && n < d.chat.length && d.chat[n][0] === 'them';
+  const bubble = 'max-w-[82%] animate-bubble rounded-[20px] px-4 py-3 text-base leading-[1.45]';
   return (
-    <div className="chat">
-      {d.chat.slice(0, n).map(([who, text], i) => <div key={i} className={`bubble ${who}`}>{text}</div>)}
-      {typing && <div className="bubble them typing"><i /><i /><i /></div>}
+    <div className="flex min-h-[300px] flex-col justify-end gap-2 rounded-[28px] bg-grey-100 p-6">
+      {d.chat.slice(0, n).map(([who, text], i) => (
+        <div key={i} className={cn(bubble, who === 'me' ? 'self-end rounded-br-md bg-primary text-white' : 'self-start rounded-bl-md bg-white')}>{text}</div>
+      ))}
+      {typing && (
+        <div className={cn(bubble, 'flex gap-1 self-start rounded-bl-md bg-white px-[18px] py-4')}>
+          {[0, 0.15, 0.3].map((delay) => <i key={delay} className="size-[7px] animate-dot rounded-full bg-grey-300" style={{ animationDelay: `${delay}s` }} />)}
+        </div>
+      )}
     </div>
   );
 }
@@ -248,18 +302,31 @@ function Chat({ d, on }: { d: Copy; on: boolean }) {
 function Words({ d }: { d: Copy }) {
   const [flipped, setFlipped] = useState<number | null>(null);
   const [learned, setLearned] = useState(() => new Set([0]));
+  const face = 'absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-[22px] p-3 backface-hidden';
   return (
-    <div className="cards">
+    <div className="grid grid-cols-3 gap-3 max-[520px]:gap-2">
       {d.words.map(([word, reading, meaning], i) => (
-        <div key={i} className={`flip${flipped === i ? ' on' : ''}`}>
-          <button type="button" className="inner" aria-label={d.flip} onClick={() => setFlipped((f) => (f === i ? null : i))}>
-            <span className="front"><b>{word}</b><small>{d.flip}</small></span>
-            <span className="back"><b>{meaning}</b><small>{reading}</small></span>
+        <div key={i} className="group perspective-[900px]">
+          <button
+            type="button"
+            aria-label={d.flip}
+            onClick={() => setFlipped((f) => (f === i ? null : i))}
+            className={cn('relative block h-[170px] w-full cursor-pointer transition-transform duration-700 ease-expo transform-3d max-[520px]:h-[150px]', flipped === i ? 'rotate-y-180' : 'group-hover:-rotate-y-8')}>
+            <span className={cn(face, 'bg-grey-100')}>
+              <b className="text-[clamp(17px,1.7vw,21px)] leading-[1.3] font-bold">{word}</b>
+              <small className="text-xs font-semibold text-grey-500">{d.flip}</small>
+            </span>
+            <span className={cn(face, 'rotate-y-180 bg-primary-soft text-primary-strong')}>
+              <b className="text-[clamp(17px,1.7vw,21px)] leading-[1.3] font-bold">{meaning}</b>
+              <small className="text-xs font-semibold text-grey-500">{reading}</small>
+            </span>
           </button>
-          <button type="button" aria-pressed={learned.has(i)} className="learn"
-            onClick={() => setLearned((p) => { const s = new Set(p); if (s.has(i)) s.delete(i); else s.add(i); return s; })}>
-            <Icon d={ICON.check} size={14} />{d.learned}
-          </button>
+          <Toggle
+            pressed={learned.has(i)}
+            onPressedChange={(on) => setLearned((p) => { const s = new Set(p); if (on) s.add(i); else s.delete(i); return s; })}
+            className="mt-2 h-9 w-full gap-1 rounded-full text-[13px] font-semibold text-grey-500 shadow-[inset_0_0_0_1px_var(--color-grey-200)] hover:bg-grey-50 hover:text-grey-500 data-[state=on]:bg-primary-soft data-[state=on]:text-primary data-[state=on]:shadow-none">
+            <Check className="size-3.5" />{d.learned}
+          </Toggle>
         </div>
       ))}
     </div>
