@@ -8,15 +8,13 @@ import { HeroStage, Story } from './demos';
 import { Iwashi } from './iwashi';
 import { LangSwitch } from './lang-switch';
 import { Prereg } from './prereg';
-import { Privacy } from './privacy';
 
 // 스토어 주소: 출시하면 채운다. 비어 있으면 '곧 출시'로 보인다
 const STORE = { ios: '', android: '' };
 // 스토어 주소가 없는 동안은 사전예약을 받는다
 const LAUNCHED = !!(STORE.ios || STORE.android);
-// 개인정보처리방침의 운영자·연락처, 하단 '문의'. 출시 전에 실제 값으로 바꾼다
-const OPERATOR = 'Hana 운영자';
-const CONTACT = 'hello@example.com';
+// 하단 '문의'. 약관·방침(public/*.html)에 적힌 주소와 같다
+const CONTACT = 'support@hanameets.com';
 
 export type Lang = 'ko' | 'ja';
 
@@ -44,7 +42,7 @@ export const T = {
     safe: ['위치 대신 대략적인\n거리만 보여요', '통화 중에도\n바로 신고·차단', '비공개 사진은 서로\n공개해야 보여요'],
     ichigoLabel: '평생 단 한 번의 만남처럼',
     likes: '좋아하는 게 같으면,\n언어는 상관없어',
-    cta: '오늘, 첫 통화를\n걸어 보세요', soon: '곧 출시', terms: '이용약관', privacy: '개인정보처리방침', contact: '문의',
+    cta: '오늘, 첫 통화를\n걸어 보세요', soon: '곧 출시', terms: '이용약관', privacy: '개인정보처리방침', locationTerms: '위치기반서비스 이용약관', deletion: '계정 삭제 안내', contact: '문의',
   },
   ja: {
     title: 'Hana - 日韓ランゲージ交換 & 旅行',
@@ -67,7 +65,7 @@ export const T = {
     safe: ['位置ではなく\nおおよその距離だけ', '通話中でも\nすぐに通報・ブロック', '非公開の写真は\nお互い公開したときだけ'],
     ichigoLabel: '一生に一度の出会いのように',
     likes: '好きが同じなら、\n言葉は関係ない',
-    cta: '今日、はじめての\n通話をしてみよう', soon: '近日公開', terms: '利用規約', privacy: 'プライバシーポリシー', contact: 'お問い合わせ',
+    cta: '今日、はじめての\n通話をしてみよう', soon: '近日公開', terms: '利用規約', privacy: 'プライバシーポリシー', locationTerms: '位置情報サービス利用規約', deletion: 'アカウント削除のご案内', contact: 'お問い合わせ',
   },
 };
 
@@ -140,23 +138,14 @@ function Footer({ lang }: { lang: Lang }) {
     <footer className="mt-[clamp(72px,8vw,120px)] border-t border-grey-200 pt-8 pb-14 text-sm text-grey-500">
       <div className="wrap flex flex-wrap items-center gap-6">
         <span className="mr-auto text-xl font-bold tracking-[-0.04em] text-grey-900">Hana</span>
-        <a className="hover:text-grey-900" href="#">{t.terms}</a>
-        <a className="hover:text-grey-900" href={`${home(lang)}privacy/`}>{t.privacy}</a>
+        <a className="hover:text-grey-900" href={`${home(lang)}terms`}>{t.terms}</a>
+        <a className="font-semibold text-grey-700 hover:text-grey-900" href={`${home(lang)}privacy`}>{t.privacy}</a>
+        <a className="hover:text-grey-900" href={`${home(lang)}location-terms`}>{t.locationTerms}</a>
+        <a className="hover:text-grey-900" href={`${home(lang)}account-deletion`}>{t.deletion}</a>
         <a className="hover:text-grey-900" href={`mailto:${CONTACT}`}>{t.contact}</a>
         <small className="text-[13px]">© 2026 Hana</small>
       </div>
     </footer>
-  );
-}
-
-/** 개인정보처리방침 페이지 (/privacy/, /ja/privacy/) */
-export function PrivacyPage({ lang }: { lang: Lang }) {
-  return (
-    <>
-      <Nav lang={lang} path="privacy/" />
-      <Privacy lang={lang} operator={OPERATOR} contact={CONTACT} />
-      <Footer lang={lang} />
-    </>
   );
 }
 
@@ -194,7 +183,7 @@ export function PreregPage({ lang }: { lang: Lang }) {
                 {t.rewardBase} <span className="text-grey-500">+</span> <b className="font-bold text-primary">{t.rewardPrereg}</b>
               </span>
             </div>
-            <Prereg lang={lang} privacy={`${home(lang)}privacy/`} />
+            <Prereg lang={lang} privacy={`${home(lang)}privacy`} />
             <Separator className="my-8 bg-grey-200" />
             <Stores lang={lang} tone="dark" compact />
             <section className="mt-8">
