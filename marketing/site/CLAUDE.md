@@ -6,9 +6,11 @@ hanameets.com. 홈(`/`, `/ja/`)과 사전예약(`/prereg/`)은 Next, 약관·방
 
 배포 (Cloudflare Workers `hanameets`, `wrangler.jsonc`):
 ```
-NEXT_PUBLIC_API_URL=https://api.hanameets.com SITE_URL=https://hanameets.com npx next build && npx wrangler deploy
+NEXT_PUBLIC_API_URL=https://api.hanameets.com SITE_URL=https://hanameets.com NEXT_PUBLIC_TURNSTILE_SITE_KEY=<Turnstile 사이트 키> npx next build && npx wrangler deploy
 ```
 보안 헤더(CSP)는 `public/_headers`. 외부 글꼴이나 새 API 주소를 쓰면 같이 고친다.
+사전예약 폼의 봇 확인은 Cloudflare Turnstile (`app/turnstile.tsx`). 사이트 키는 Cloudflare 대시보드 > Turnstile > 위젯(hanameets.com)에서,
+비밀 키는 hana_server `.env`의 `TURNSTILE_SECRET_KEY`. 사이트 키 없이 빌드하면 위젯이 안 나오고 서버가 키를 요구하면 403이 난다 (로컬 개발은 둘 다 비운다).
 
 ## UI 규칙 (기본)
 

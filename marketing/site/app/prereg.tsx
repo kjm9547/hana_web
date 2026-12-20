@@ -2,13 +2,14 @@
 
 import { CircleCheck } from 'lucide-react';
 import Link from 'next/link';
-import { type FormEvent, type ReactNode, useState } from 'react';
+import { type FormEvent, type ReactNode, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import type { Lang } from './landing';
+import { Turnstile, TURNSTILE_SITE_KEY, type TurnstileHandle } from './turnstile';
 
 // 서버 주소. 빌드할 때 NEXT_PUBLIC_API_URL=https://api.도메인 으로 넣는다
 const API = process.env.NEXT_PUBLIC_API_URL ?? '';
@@ -41,6 +42,7 @@ const T = {
     doneNotify: '출시되면 이 이메일로 알려 드릴게요.',
     fail: '잠시 후 다시 시도해 주세요.',
     closed: '사전예약이 마감됐어요.',
+    captcha: '확인이 만료됐어요. 다시 확인해 주세요.',
   },
   ja: {
     email: 'メールアドレスを入力してください',
@@ -69,19 +71,24 @@ const T = {
     doneNotify: 'リリースしたらこのメールでお知らせします。',
     fail: 'しばらくしてからもう一度お試しください。',
     closed: '事前登録は締め切りました。',
+    captcha: '確認の有効期限が切れました。もう一度確認してください。',
   },
 };
 
 /**
  * 사전예약 폼 (서버 POST /preregistrations). 이미 예약한 이메일이어도 서버는 똑같이 성공을 돌려준다.
- * 입력 → [필수] 개인정보 동의 → [선택] 출시 소식 받기(광고성 정보) → 파란 버튼. 필수에 동의해야 버튼이 눌린다 (서버도 agree: true만 받는다)
- * 마감일이 지나면 서버가 410
+ * 입력 → [필수] 개인정보 동의 → [선택] 출시 소식 받기(광고성 정보) → Turnstile(봇 확인) → 파란 버튼.
+ * 필수에 동의하고 Turnstile 토큰을 받아야 버튼이 눌린다 (서버도 agree: true와 토큰만 받는다). 사이트 키가 없는 빌드(로컬)는 위젯 없이 보낸다
+ * 마감일이 지나면 서버가 410, 토큰이 만료·재사용이면 403 { code: 'captcha' } → 위젯을 리셋하고 다시 확인을 받는다
  */
 export function Prereg({ lang, privacy }: { lang: Lang; privacy: string }) {
   const t = T[lang];
-  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'fail' | 'closed'>('idle');
+  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'fail' | 'closed' | 'captcha'>('idle');
   const [agree, setAgree] = useState(false);
   const [notify, setNotify] = useState(false);
+  const [token, setToken] = useState<string | null>(null);
+  const turnstile = useRef<TurnstileHandle | null>(null);
+  const needToken = Boolean(TURNSTILE_SITE_KEY);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -91,8 +98,14 @@ export function Prereg({ lang, privacy }: { lang: Lang; privacy: string }) {
       const res = await fetch(`${API}/preregistrations`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, lang, agree, notify }),
+        body: JSON.stringify({ email, lang, agree, notify, ...(token && { turnstileToken: token }) }),
       });
+      if (res.status === 403) {
+        // 토큰은 한 번만 쓸 수 있다. 새로 받는다
+        turnstile.current?.reset();
+        setState('captcha');
+        return;
+      }
       setState(res.ok ? 'done' : res.status === 410 ? 'closed' : 'fail');
     } catch {
       setState('fail');
@@ -121,12 +134,13 @@ export function Prereg({ lang, privacy }: { lang: Lang; privacy: string }) {
         </Consent>
         <Consent id="prereg-notify" label={t.notify} checked={notify} onChange={setNotify} more={t.more} title={t.notifyTitle} terms={t.notifyTerms} close={t.close} />
       </div>
-      <Button type="submit" size="lg" disabled={!agree || state === 'sending'} className="w-full">
+      {needToken && <Turnstile lang={lang} onToken={setToken} handle={turnstile} />}
+      <Button type="submit" size="lg" disabled={!agree || (needToken && !token) || state === 'sending'} className="w-full">
         {t.submit}
       </Button>
-      {(state === 'fail' || state === 'closed') && (
+      {(state === 'fail' || state === 'closed' || state === 'captcha') && (
         <p role="alert" className="text-sm font-medium text-destructive">
-          {state === 'closed' ? t.closed : t.fail}
+          {state === 'closed' ? t.closed : state === 'captcha' ? t.captcha : t.fail}
         </p>
       )}
     </form>
