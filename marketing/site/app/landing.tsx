@@ -117,10 +117,10 @@ function Stores({ lang, tone, compact, className }: { lang: Lang; tone: 'dark' |
   );
 }
 
-const home = (lang: Lang) => (lang === 'ko' ? '/' : '/ja/');
+export const home = (lang: Lang) => (lang === 'ko' ? '/' : '/ja/');
 
 /** 상단바: 고정 + 반투명, 스크롤하면 아래 선. path = 언어 전환 때 같은 페이지로 가기 위한 경로 ('' = 홈, 'prereg/') */
-function Nav({ lang, path = '', children }: { lang: Lang; path?: string; children?: ReactNode }) {
+export function Nav({ lang, path = '', children }: { lang: Lang; path?: string; children?: ReactNode }) {
   return (
     <nav className="nav-line sticky top-0 z-10 bg-white/72 backdrop-blur-xl backdrop-saturate-[1.8]">
       <div className="wrap flex h-16 items-center gap-2">
@@ -132,7 +132,7 @@ function Nav({ lang, path = '', children }: { lang: Lang; path?: string; childre
   );
 }
 
-function Footer({ lang }: { lang: Lang }) {
+export function Footer({ lang }: { lang: Lang }) {
   const t = T[lang];
   return (
     <footer className="mt-[clamp(72px,8vw,120px)] border-t border-grey-200 pt-8 pb-14 text-sm text-grey-500">

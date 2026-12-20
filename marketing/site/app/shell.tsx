@@ -23,6 +23,13 @@ export const preregMeta = (lang: Lang): Metadata => ({
   alternates: { languages: { ko: '/prereg/', ja: '/ja/prereg/' } },
 });
 
+/** 출시 소식 수신 동의 확인 페이지: 메일 링크로만 오니 검색에 안 나오게 */
+export const confirmMeta = (lang: Lang): Metadata => ({
+  ...preregMeta(lang),
+  robots: { index: false, follow: false },
+  alternates: { languages: { ko: '/prereg/confirm/', ja: '/ja/prereg/confirm/' } },
+});
+
 export function Shell({ lang, children }: { lang: Lang; children: ReactNode }) {
   return (
     <html lang={lang}>
