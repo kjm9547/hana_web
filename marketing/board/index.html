@@ -230,6 +230,46 @@ th{color:var(--sub);font-weight:600;font-size:13px}
 {
   const posts = [
     {
+      id: 5,
+      status: "확인 대기",
+      channel: "인스타그램 · 한국어",
+      place: "1화 · 첫 배달 (4컷)",
+      text: "1화. 첫 배달\n\n펭귄: 꾸왁.\n정어리: 죄송합니다, 일본어를 잘 몰라서요… 라고 했어요.\n점원: 일본어 잘하시네요!\n펭귄: 꾸왁~\n정어리: '뭐, 이 정도는'이래요. …저예요.\n\n오늘의 일본어\nすみません、日本語があまりわからなくて (스미마셍, 니홍고가 아마리 와카라나쿠테) = 죄송해요, 일본어를 잘 몰라서요\nこれ、ひとつください (코레 히토츠 쿠다사이) = 이거 하나 주세요\nお会計お願いします (오카이케- 오네가이시마스) = 계산해 주세요\n日本語、お上手ですね (니홍고 오죠-즈데스네) = 일본어 잘하시네요. 세 마디만 해도 듣는 말\n\n정어리: 일본에서 제일 먼저 쓴 말, 뭐였어요?",
+      tags: "#인스타툰 #일본여행 #일본어공부 #여행일본어",
+      bio: "ko",
+      why: "1화는 한·일 공통 이야기입니다. 여행에서 제일 먼저 쓰는 세 마디(죄송합니다 잘 몰라서요 / 이거 하나 주세요 / 계산해 주세요)를 한 편에 넣고, 세 마디밖에 안 했는데 \"잘하시네요\" 칭찬받는 흔한 장면으로 끝냅니다. 칭찬은 펭귄이 받고 정어리가 억울해합니다. 그림은 GPT 대신 코드로 조립해 모든 컷에서 캐릭터가 같습니다. 일본어판도 같은 그림에 대사만 바꿉니다. 대본은 prompts/ep1-comic.md, 그림은 comic/ep1/build.js.",
+      checks: ["쓰지 않는 말 없음", "해시태그 4개", "캡션에 링크 없음, 프로필 링크에 걸기", "그림은 코드 조립 (comic/ep1/build.js), GPT 안 씀"],
+      img: "ep1-ko.png", ratio: "tall",
+      posted: "", link: ""
+    },
+    {
+      id: 6,
+      status: "확인 대기",
+      channel: "X · 일본어",
+      place: "1화 · 첫 배달 (4コマ)",
+      text: "第1話　はじめての配達\nペンギン「クワッ。」\nイワシ「죄송합니다, 한국어를 잘 몰라서요（すみません、韓国語があまりわからなくて）」\n店員「한국어 잘하시네요！」\nペンギン「クワ〜ッ。」\nイワシ「『まあこれくらい』だそうです。…私です。」",
+      tags: "#韓国旅行 #漫画が読めるハッシュタグ",
+      ko: "1화. 첫 배달\n펭귄 \"꾸왁.\"\n정어리 \"죄송합니다, 한국어를 잘 몰라서요 (すみません、韓国語があまりわからなくて)\"\n점원 \"한국어 잘하시네요!\"\n펭귄 \"꾸왁~\"\n정어리 \"'뭐, 이 정도는'이래요. …저예요.\"\n\n답글 1 (今日の韓国語):\n죄송합니다, 한국어를 잘 몰라서요＝すみません、韓国語があまりわからなくて\n이거 하나 주세요＝これ、ひとつください\n계산해 주세요＝お会計お願いします",
+      reply: { text: "韓国・日本が好きな人と話せるアプリ「Hana」、2027.1.1オープン。事前登録はこちら", ko: "한국·일본을 좋아하는 사람과 이야기하는 앱 Hana, 2027년 1월 1일 오픈. 사전예약은 여기", link: "ja" },
+      why: "5번과 같은 이야기의 일본어판입니다. 펭귄이 한국 가게에 들어가고 정어리는 한국어로 통역합니다. 답글 1에 今日の韓国語 세 마디, 답글 2에 사전예약 링크를 답니다. 일본어 원어민 검수 전입니다.",
+      checks: ["쓰지 않는 말 없음", "140자 안 (133자)", "본문에 링크 없음, 답글에 링크", "원어민 검수: 캡션 4줄, X 본문·답글"],
+      img: "ep1-ja.png", ratio: "tall",
+      posted: "", link: ""
+    },
+    {
+      id: 7,
+      status: "확인 대기",
+      channel: "X · 한국어",
+      place: "1화 · 첫 배달 (4컷)",
+      text: "1화. 첫 배달\n펭귄: 꾸왁.\n점원: 일본어 잘하시네요!\n펭귄: 꾸왁~\n정어리: '뭐, 이 정도는'이래요. …저예요.\n\n오늘의 일본어\nすみません、日本語があまりわからなくて = 죄송해요, 일본어를 잘 몰라서요\nこれ、ひとつください = 이거 하나 주세요\nお会計お願いします = 계산해 주세요",
+      tags: "",
+      reply: { text: "한국·일본을 좋아하는 사람과 이야기하는 앱 Hana, 2027년 1월 1일 오픈. 사전예약은 여기", ko: "", link: "ko" },
+      why: "5번을 X 길이에 맞춰 줄인 한국어 X용입니다. 12/20부터 한국어 X에도 올리기로 했습니다. 그림은 5번과 같은 ep1-ko.png.",
+      checks: ["쓰지 않는 말 없음", "140자 안 (132자)", "본문에 링크 없음, 답글에 링크"],
+      img: "ep1-ko.png", ratio: "tall",
+      posted: "", link: ""
+    },
+    {
       id: 3,
       status: "확인 대기 · 첫 게시물",
       channel: "인스타그램 · 한국어",
@@ -254,7 +294,18 @@ th{color:var(--sub);font-weight:600;font-size:13px}
       why: "3번과 같은 만화의 일본어판입니다. #漫画が読めるハッシュタグ 는 일본 X에서 만화를 올릴 때 널리 쓰는 태그입니다.",
       checks: ["쓰지 않는 말 없음", "140자 안", "본문에 링크 없음, 답글에 링크"],
       img: "ep0-ja.png", ratio: "tall",
-      posted: "", link: ""
+      posted: "2026-12-20", link: ""
+    },
+    {
+      id: 8,
+      status: "게시함",
+      channel: "X · 한국어",
+      place: "0화 · 6컷 합본",
+      text: "0화. 펭귄 우체부와 정어리 통역사",
+      tags: "",
+      ko: "0화. 펭귄 우체부와 정어리 통역사 (ep0-ko-x6.png) + 사전예약 답글",
+      why: "12/20 한국어 X 계정을 만들고 첫 글로 올렸습니다.",
+      posted: "2026-12-20", link: ""
     },
     {
       id: 2,
@@ -287,8 +338,8 @@ th{color:var(--sub);font-weight:600;font-size:13px}
 
   // url이 비어 있으면 "주소 정해지면 넣기"로 보인다
   const links = [
-    { key: "ko", name: "랜딩 페이지 (한국어)", url: "", use: "한국어 글의 답글" },
-    { key: "ja", name: "랜딩 페이지 (일본어)", url: "", use: "일본어 글의 답글" },
+    { key: "ko", name: "사전예약 페이지 (한국어)", url: "https://hanameets.com/prereg", use: "한국어 글의 답글 · 인스타 프로필" },
+    { key: "ja", name: "사전예약 페이지 (일본어)", url: "https://hanameets.com/ja/prereg", use: "일본어 글의 답글" },
     { key: "ios", name: "App Store", url: "", use: "출시 후 모든 답글" },
     { key: "android", name: "Google Play", url: "", use: "출시 후 모든 답글" }
   ];
@@ -382,7 +433,7 @@ th{color:var(--sub);font-weight:600;font-size:13px}
         <span class="chan">${esc(d.channel)}</span>
       </div>
       <p class="text">${esc(d.text)}\n<span class="tag">${esc(d.tags)}</span></p>
-      ${d.imgs ? `<div class="sheet">${d.imgs.map((s, i) => `<img src="${esc(s)}" alt="${i + 1}번째 장">`).join("")}</div>` : `<div class="art${d.ratio === "tall" ? " tall" : ""}" style="aspect-ratio:${d.ratio === "tall" ? "4/5" : "16/10"}">${d.img ? `<img src="${esc(d.img)}" alt="0화 4컷 만화" style="display:block;width:100%;height:100%;object-fit:cover">` : arts[d.art] || ""}</div>`}
+      ${d.imgs ? `<div class="sheet">${d.imgs.map((s, i) => `<img src="${esc(s)}" alt="${i + 1}번째 장">`).join("")}</div>` : `<div class="art${d.ratio === "tall" ? " tall" : ""}" style="aspect-ratio:${d.ratio === "tall" ? "4/5" : "16/10"}">${d.img ? `<img src="${esc(d.img)}" alt="4컷 만화" style="display:block;width:100%;height:100%;object-fit:cover">` : d.pending ? `<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;color:#6B7684;font-size:14px;line-height:1.6">${esc(d.pending)}</div>` : arts[d.art] || ""}</div>`}
       <div class="meta"><span>${esc(d.place)}</span><span>${len(d)}</span></div>
       ${linkBox(d)}
     </article>
@@ -400,7 +451,7 @@ th{color:var(--sub);font-weight:600;font-size:13px}
   document.getElementById("done").innerHTML = done.length ? `
     <div style="overflow-x:auto"><table>
       <thead><tr><th>날짜</th><th>채널</th><th>내용</th><th>링크</th></tr></thead>
-      <tbody>${done.map(p => `<tr><td style="white-space:nowrap">${esc(p.posted)}</td><td style="white-space:nowrap">${esc(p.channel)}</td><td>${esc(p.ko.split("\n")[0])}</td><td>${p.link ? `<a href="${esc(p.link)}">보기</a>` : ""}</td></tr>`).join("")}</tbody>
+      <tbody>${done.map(p => `<tr><td style="white-space:nowrap">${esc(p.posted)}</td><td style="white-space:nowrap">${esc(p.channel)}</td><td>${esc((p.ko || p.text).split("\n")[0])}</td><td>${p.link ? `<a href="${esc(p.link)}">보기</a>` : ""}</td></tr>`).join("")}</tbody>
     </table></div>` : `<div class="empty">아직 올린 글이 없습니다.</div>`;
 
   document.getElementById("links").innerHTML = links.map(l => `<tr><td style="white-space:nowrap">${esc(l.name)}</td><td>${linkCell(l)}</td><td>${esc(l.use)}</td></tr>`).join("");
