@@ -1,0 +1,16 @@
+// hanameets.com (Cloudflare Workers 정적 자산). 예전에는 hana_server/site에서 배포했다.
+// 배포: NEXT_PUBLIC_API_URL=https://api.hanameets.com SITE_URL=https://hanameets.com npx next build && npx wrangler deploy
+{
+  "name": "hanameets",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./out",
+    // /privacy → privacy.html, /prereg → prereg/index.html
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "hanameets.com", "custom_domain": true },
+    { "pattern": "www.hanameets.com", "custom_domain": true }
+  ]
+}

@@ -2,7 +2,13 @@
 
 # Hana 홈페이지 (Next.js 정적 사이트)
 
-홈(`/`, `/ja/`), 사전예약(`/prereg/`), 개인정보처리방침(`/privacy/`). `npm run build` → `out/`을 정적 호스팅에 올린다.
+hanameets.com. 홈(`/`, `/ja/`)과 사전예약(`/prereg/`)은 Next, 약관·방침은 `public/`의 정적 HTML(`/privacy` `/terms` `/location-terms` `/account-deletion`과 `/ja/` 버전, 스토어·앱이 쓰는 주소라 바꾸지 않는다. 원래 hana_server `site/`에 있던 문서).
+
+배포 (Cloudflare Workers `hanameets`, `wrangler.jsonc`):
+```
+NEXT_PUBLIC_API_URL=https://api.hanameets.com SITE_URL=https://hanameets.com npx next build && npx wrangler deploy
+```
+보안 헤더(CSP)는 `public/_headers`. 외부 글꼴이나 새 API 주소를 쓰면 같이 고친다.
 
 ## UI 규칙 (기본)
 
