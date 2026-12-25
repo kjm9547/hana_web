@@ -24,8 +24,8 @@ const menuCard = cx => `<g transform="translate(${cx} ${Y + 8})">
   <rect x="-52" y="-178" width="104" height="178" rx="10" fill="#fff"/>
   ${[['#F3D9A4', -146], ['#E9A27C', -92], ['#C9DAE8', -38]].map(([f, y]) => `<circle cx="-22" cy="${y}" r="17" fill="${f}"/><rect x="6" y="${y - 9}" width="32" height="7" rx="3.5" fill="#D5DAE0"/><rect x="6" y="${y + 4}" width="22" height="7" rx="3.5" fill="#E5E8EB"/>`).join('')}
 </g>`;
-// 가리키는 손: 오른쪽 가장자리에서 나와 왼쪽을 가리킨다. (x, y) = 손가락 끝
-const pointHand = (x, y) => `<g transform="translate(${x} ${y})">
+// 가리키는 손: 왼쪽 가장자리에서 나와 오른쪽을 가리킨다. (x, y) = 손가락 끝
+const pointHand = (x, y) => `<g transform="translate(${x} ${y}) scale(-1 1)">
   <rect x="78" y="-22" width="${PW}" height="50" rx="25" fill="${C.sleeve}"/>
   <rect x="34" y="-20" width="58" height="46" rx="20" fill="${C.skin}"/>
   <rect x="0" y="-13" width="56" height="20" rx="10" fill="${C.skin}"/>
@@ -49,8 +49,8 @@ k.write(__dirname, 4, FOOTER, lang => {
     panel(0, `${place(penguinFront({ pupil: [-3, 0], bag: { expr: 'polite' } }), px(300), 150, P)}${counter()}${armResting()}
       ${caption(t[0].c)}${pengBubble(t[0].p, 150, 200, [250, 314])}${sardBubble(t[0].s, t[0].sub, 196, 556, [420, 404])}`),
     // 2: 점원이 메뉴 하나를 가리킨다
-    panel(1, `${place(penguinFront({ pupil: [6, 3], bag: { expr: 'happy', rot: -10 } }), px(190), 150, P)}${counter()}${menuCard(366)}${pointHand(426, Y - 84)}
-      ${caption(t[1].c)}${pengBubble(t[1].p, 396, 150, [300, 246])}${sardBubble(t[1].s, t[1].sub, 196, 548, [316, 408])}`),
+    panel(1, `${place(penguinFront({ pupil: [-6, 3], bag: { expr: 'happy', rot: -10 } }), px(350), 150, P)}${counter()}${menuCard(176)}${pointHand(146, Y - 84)}
+      ${caption(t[1].c)}${pengBubble(t[1].p, 130, 170, [286, 300])}${sardBubble(t[1].s, t[1].sub, 250, 548, [462, 408])}`),
     // 3: 음식이 나왔다. 물도
     panel(2, `${place(penguinFront({ pupil: [-6, 5], bag: { expr: 'polite', rot: -36 } }), px(330), 150, P)}${counter()}${fullBowl(140)}${glass(40)}
       ${caption(t[2].c)}${sardBubble(t[2].s, t[2].sub, 290, 548, [440, 400])}`),

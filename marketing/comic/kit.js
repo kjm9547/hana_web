@@ -58,6 +58,7 @@ function penguinFront({ eyes = 'bored', pupil = [0, 0], pointR = false, wave = f
   <path d="M110 113Q123 115 136 113Q133 119 123 120Q113 119 110 113Z" fill="#F08A24"/>
   <path d="M102 104Q122 94 144 104Q140 114 123 115Q105 114 102 104Z" fill="#FFC43D"/>
   ${smugEyes}
+  ${eyes === 'closed' ? `<path d="M70 86Q90 97 110 86M129 84Q151 96 173 84" fill="none" stroke="#131933" stroke-width="5.5" stroke-linecap="round"/>` : ''}
   ${wave ? `<ellipse cx="238" cy="118" rx="15" ry="46" fill="#1E2540" transform="rotate(52 238 118)"/>` : ''}
   ${bag ? satchel(bag) : ''}
 </g>`;
@@ -158,6 +159,33 @@ const emptyBowl = (cx) => `<g>
 </g>`;
 
 
+// ── 바깥 장면 (2화 build.js에서 옮김, 6화부터 공용) ──
+// 눈 언덕: 윗선은 물결, 아래는 색 띠(정어리 말풍선 자리)
+const snowbank = (band = '#A9C4DD', y = COUNTER_Y) => `<rect x="0" y="${y + 30}" width="${PW}" height="${PH - y}" fill="${band}"/>
+  <path d="M0 ${y + 34}V${y + 6}Q63 ${y - 14} 126 ${y + 4}T252 ${y + 4}T378 ${y + 4}T504 ${y + 4}V${y + 34}Z" fill="#fff"/>`;
+// 지나가던 사람: 얼굴 없이 장갑 낀 팔만. (x, y) = 장갑 중심, rot = 기울기(0이면 위로 든 손)
+const mittenArm = (x, y, rot, { waving = false, point = false, col = '#E2453C' } = {}) => `<g transform="translate(${x} ${y}) rotate(${rot})">
+  <rect x="-26" y="40" width="52" height="320" rx="26" fill="${C.sleeve}"/>
+  ${point
+    ? `<rect x="6" y="-22" width="78" height="24" rx="12" fill="${col}"/><ellipse cx="-6" cy="-36" rx="12" ry="18" fill="${col}" transform="rotate(-14 -6 -36)"/>`
+    : `<ellipse cx="-30" cy="8" rx="12" ry="19" fill="${col}" transform="rotate(-32 -30 8)"/>`}
+  <ellipse cx="0" cy="0" rx="31" ry="37" fill="${col}"/>
+  <rect x="-30" y="30" width="60" height="22" rx="10" fill="#FFF6E6"/>
+  ${waving ? `<path d="M44 -34q14 14 12 34M-48 -30q-12 12 -10 30" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>` : ''}
+</g>`;
+const FLAKES = [[30, 176, 6], [118, 250, 5], [70, 360, 7], [200, 120, 5], [470, 150, 6], [440, 300, 7], [392, 96, 5], [300, 128, 4], [24, 240, 5], [482, 400, 5], [150, 404, 4], [236, 158, 6]];
+const snowfall = (pick = () => true) => FLAKES.filter((f, i) => pick(i)).map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join('');
+// 번지는 불빛 (손그림 마감에서만 보인다). pts = [x, y, r, 진하기, 색]
+const glow = pts => PAINT ? pts.map(([x, y, r, o = 0.5, f = '#FFD98A']) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}" filter="url(#blur)" style="mix-blend-mode:screen"/>`).join('') : '';
+const twinkle = (x, y, r = 9, f = '#FFC43D') => `<path d="M${x} ${y - r}L${x + r * 0.28} ${y - r * 0.28}L${x + r} ${y}L${x + r * 0.28} ${y + r * 0.28}L${x} ${y + r}L${x - r * 0.28} ${y + r * 0.28}L${x - r} ${y}L${x - r * 0.28} ${y - r * 0.28}Z" fill="${f}"/>`;
+// 편지 봉투. (x, y) = 중심
+const envelope = (x, y, rot = 0, s = 1) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">
+  <rect x="-44" y="-30" width="88" height="60" rx="6" fill="#FFF6E6"/>
+  <path d="M-42 -28L0 6L42 -28" fill="none" stroke="#E3D3B8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="0" cy="7" r="8" fill="#E2453C"/></g>`;
+// 김
+const steam = (cx, y, col = '#EAD3B4') => `<path d="M${cx - 18} ${y}q-10 -12 0 -24q10 -12 0 -24M${cx + 14} ${y}q-10 -12 0 -24q10 -12 0 -24" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`;
+
 // ── 글자 ──
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const text = (s, x, y, size, weight, color = C.ink, anchor = 'start') =>
@@ -184,6 +212,8 @@ function bubble({ cx, cy, lines, tail, rx = 20, padX = 26, padY = 18, gap = 4 })
   for (const l of lines) { txt += text(l.s, cx, yy + l.size * 0.98, l.size, l.w, l.color, 'middle'); yy += l.size * 1.25 + gap; }
   return `<g>${PAINT ? `<g filter="url(#bub)">${out}</g>` : out}${txt}</g>`;
 }
+// 잠든 표시
+const zzz = (x, y, color = C.ink) => [['Z', 0, 0, 30], ['z', 26, -24, 24], ['z', 46, -44, 19]].map(([t, dx, dy, size]) => text(t, x + dx, y + dy, size, 800, color)).join('');
 const pengBubble = (s, cx, cy, tail) => s ? bubble({ cx, cy, tail, rx: 26, padX: 28, padY: 16, lines: [{ s, size: 34, w: 800 }] }) : '';
 const sardBubble = (main, sub, cx, cy, tail) => main ? bubble({ cx, cy, tail, lines: [...main.map(s => ({ s, size: 24, w: 700 })), ...(sub ? [{ s: sub, size: 15, w: 500, color: C.sub }] : [])] }) : '';
 
@@ -220,4 +250,5 @@ function write(dir, ep, footer, pageFn) {
 }
 
 module.exports = { PAINT, W, H, PW, PH, C, COUNTER_Y, P: 1.38, tw, id, penguinFront, penguinSide, sardine, satchel,
-  counter, armResting, thumbsUp, neighbor, emptyBowl, text, caption, bubble, pengBubble, sardBubble, panel, place, write };
+  counter, armResting, thumbsUp, neighbor, emptyBowl, snowbank, mittenArm, snowfall, glow, twinkle, envelope, steam, zzz,
+  text, caption, bubble, pengBubble, sardBubble, panel, place, write };
